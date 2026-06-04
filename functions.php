@@ -148,6 +148,8 @@ function bass_nation_scripts() {
 
 	/* My Added Styles */
 	wp_enqueue_style( 'main-style',  get_template_directory_uri() . '/css/main.min.css', array(), _S_VERSION, 'all');
+	wp_enqueue_style( 'override-style',  get_template_directory_uri() . '/css/override.css', array(), _S_VERSION, 'all');
+
 	wp_enqueue_style( 'fancybox', get_template_directory_uri() . '/js/vendor/fancybox/jquery.fancybox.min.css');
 
 	wp_enqueue_script( 'bass-nation-navigation', get_template_directory_uri() . '/js/navigation.js', array(), _S_VERSION, true );

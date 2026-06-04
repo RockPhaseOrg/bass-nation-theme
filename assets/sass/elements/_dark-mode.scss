@@ -198,6 +198,22 @@
                 color: $white;
             }
 
+            .live_stream {
+                .columns_wrap {
+                    box-shadow: 3px 5px 50px -12px rgba(155, 155, 155, 0.2);
+                }
+
+                .rumbletalk-handle {
+                    background: $darkerGray;
+                    border-color: rgba(184, 0, 8, 0.75);
+                    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+
+                    iframe {
+                        background: $darkerGray;
+                    }
+                }
+            }
+
             &.two_column_template {
                 .column {
                     &:last-child {

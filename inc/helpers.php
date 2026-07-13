@@ -144,7 +144,7 @@ function send_post_author_notification($comment_ID, $comment_approved, $commentd
 
 		$messageData = "
 			<div style='background: #000; padding: 20px 20px 100px 20px; text-align: center;'>
-				<img class=\"alignnone size-medium wp-image-114\" src=\"https://staging.daricbennett.com/wp-content/uploads/2016/09/logo-300x69.png\" alt=\"\" width=\"300\" height=\"69\" />
+				<img class=\"alignnone size-medium wp-image-114\" src=\"https://daricbennett.com/wp-content/uploads/2016/09/logo-300x69.png\" alt=\"\" width=\"300\" height=\"69\" />
 				<p style=\"color: #fff; text-align: left;\">You can read and reply to the comment here: </p><br><br>
 				<a style=\"color: #ddb72e; display: block; text-align: left;\" href=\"$postURL\">$postURL</a>
 			
@@ -296,7 +296,7 @@ add_action('after_setup_theme', 'remove_admin_bar');
 
 add_filter( 'avatar_defaults', 'wpb_new_gravatar' );
 function wpb_new_gravatar ($avatar_defaults) {
-	$myavatar                     = 'https://staging.daricbennett.com/wp-content/uploads/2016/11/nophoto_1.jpg';
+	$myavatar                     = 'https://daricbennett.com/wp-content/uploads/2016/11/nophoto_1.jpg';
 	$avatar_defaults[ $myavatar ] = "Default Gravatar";
 
 	return $avatar_defaults;

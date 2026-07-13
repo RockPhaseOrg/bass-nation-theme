@@ -170,7 +170,7 @@ $username = $current_user->user_login;
 					<p>
 						If you are not redirected soon...
 					</p>
-					<a href="<?php echo get_site_url() . '/register'?>">Click here to redirect manually</a>
+					<a href="<?php echo esc_url( bass_nation_public_site_url( '/register' ) ); ?>">Click here to redirect manually</a>
 				</div>
 			</div>
 		</div>

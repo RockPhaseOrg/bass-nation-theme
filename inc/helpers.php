@@ -144,7 +144,7 @@ function send_post_author_notification($comment_ID, $comment_approved, $commentd
 
 		$messageData = "
 			<div style='background: #000; padding: 20px 20px 100px 20px; text-align: center;'>
-				<img class=\"alignnone size-medium wp-image-114\" src=\"https://staging.daricbennett.com/wp-content/uploads/2016/09/logo-300x69.png\" alt=\"\" width=\"300\" height=\"69\" />
+				<img class=\"alignnone size-medium wp-image-114\" src=\"https://daricbennett.com/wp-content/uploads/2016/09/logo-300x69.png\" alt=\"\" width=\"300\" height=\"69\" />
 				<p style=\"color: #fff; text-align: left;\">You can read and reply to the comment here: </p><br><br>
 				<a style=\"color: #ddb72e; display: block; text-align: left;\" href=\"$postURL\">$postURL</a>
 			
@@ -296,7 +296,7 @@ add_action('after_setup_theme', 'remove_admin_bar');
 
 add_filter( 'avatar_defaults', 'wpb_new_gravatar' );
 function wpb_new_gravatar ($avatar_defaults) {
-	$myavatar                     = 'https://staging.daricbennett.com/wp-content/uploads/2016/11/nophoto_1.jpg';
+	$myavatar                     = 'https://daricbennett.com/wp-content/uploads/2016/11/nophoto_1.jpg';
 	$avatar_defaults[ $myavatar ] = "Default Gravatar";
 
 	return $avatar_defaults;
@@ -344,6 +344,22 @@ function getVideoEmbedCode($videoLink) {
 }
 
 add_action( 'init', 'verify_user_code' );
+
+function bass_nation_public_site_url( $path = '' ) {
+	$site_url = get_site_url();
+	$host     = wp_parse_url( $site_url, PHP_URL_HOST );
+
+	if ( 'staging.daricbennett.com' === $host ) {
+		$site_url = 'https://daricbennett.com';
+	}
+
+	if ( '' === $path ) {
+		return untrailingslashit( $site_url );
+	}
+
+	return untrailingslashit( $site_url ) . '/' . ltrim( $path, '/' );
+}
+
 function verify_user_code(){
 	if( isset($_GET['act']) && isset($_GET['id']) ) {
 		$actCode = base64_decode($_GET['act']);
@@ -368,10 +384,10 @@ function verify_user_code(){
 				$has_membership = false;
 			}
 			$redirect_path = $has_membership ? '/member-home' : '/membership-account/membership-levels';
-			wp_redirect( get_site_url() . $redirect_path );
+			wp_redirect( bass_nation_public_site_url( $redirect_path ) );
 			exit();
 		} else {
-			wp_redirect( get_site_url() );
+			wp_redirect( bass_nation_public_site_url() );
 		}
 	}
 }
@@ -385,7 +401,7 @@ function my_redirect()
 		if (! is_user_logged_in()) {
 			wp_redirect( wp_login_url() );
 		} else {
-			wp_redirect( get_site_url() . '/verify-account');
+			wp_redirect( bass_nation_public_site_url( '/verify-account' ) );
 		}
 		die;
 	}

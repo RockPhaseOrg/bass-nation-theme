@@ -220,11 +220,11 @@ function send_verification_email($new_user_id, $user_email) {
 	update_user_meta($new_user_id, 'activation_code', $code);
 	//$string = array('id'=>$new_user_id, 'code'=>$code);
 	// create the url
-	$url = get_site_url(). '/registration-confirmation/?act=' . base64_encode($code) . "&id=" . base64_encode($new_user_id);
+	$url = bass_nation_public_site_url( '/registration-confirmation/?act=' . base64_encode($code) . "&id=" . base64_encode($new_user_id) );
 	// basically we will edit here to make this nicer
 	$html = '
 				<div style="width: 100%; padding: 20px; background: #f1f1f1; text-align: center; min-height: 500px;"><br/><br/>
-				<a style="margin: 0 auto; display: inline-block;" href="' . get_site_url() . '">
+				<a style="margin: 0 auto; display: inline-block;" href="' . bass_nation_public_site_url() . '">
 					<img style="max-width: 200px;" src="' . esc_url( get_template_directory_uri() ) . '/images/logo-black.png" alt="">
 				</a>
 				<p style="color: #000000; font-size: 20px;">Please click the following link to verify your account</p> <br/><br/> 
@@ -238,13 +238,13 @@ function send_verification_email($new_user_id, $user_email) {
 					-moz-border-radius: 4px;" 
 					href="' . $url . '">' . 'Verify Now' . '</a>
 					<div style="width: 100%; text-align: center; margin-top: 100px">
-						<a style="color: #000000; font-size: 12px;" href="/">' . get_site_url() . '</a>
+						<a style="color: #000000; font-size: 12px;" href="' . bass_nation_public_site_url() . '">' . bass_nation_public_site_url() . '</a>
 					</div>
 				</div>';
 	// send an email out to user
-	wp_mail( $user_email, __('Verify Your Account', get_site_url()) , $html);
+	wp_mail( $user_email, __('Verify Your Account', 'bass-nation') , $html);
 
-	$redirectURL = get_site_url() . '/registration-confirmation/';
+	$redirectURL = bass_nation_public_site_url( '/registration-confirmation/' );
 	wp_redirect($redirectURL);
 	exit;
 }

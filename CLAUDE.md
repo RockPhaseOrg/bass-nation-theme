@@ -1,0 +1,23 @@
+# Bass Nation theme — workflow conventions
+
+Remote: `git@github.com:mcirami/bass-nation-theme.git`
+
+## Branches
+- `staging` — what the client (bass player) tests against. Hostinger auto-deploys this branch to the staging site (`staging.daricbennett.com`).
+- `live_branch` — production. Hostinger auto-deploys this branch to the live site (`daricbennett.com`).
+- `main` — not actively deployed; stale/diverged, ignore for deploy purposes.
+
+## Change workflow
+When asked to make a change on the client's behalf (staging) or a production fix (live_branch):
+1. Create a new branch off the target branch (`staging` or `live_branch`) named for the change.
+2. Make the change.
+3. Test: run `php -l` on every changed PHP file at minimum (no automated test suite exists in this repo yet). Call out explicitly if something needs visual/manual verification Claude can't do itself.
+4. If the change looks good, merge the branch into the target branch and push to `origin`.
+5. Report what changed and that it's pushed — Hostinger's auto-deploy picks it up from there, no manual deploy step needed.
+
+Default target is `staging` unless the request is explicitly a production fix.
+
+## Hostinger deploy quirks
+- Hostinger's shared hosting has `proc_open` disabled, so Composer can never run there. Its auto-deploy pipeline runs `composer install` unconditionally whenever it sees a `composer.json` in the repo root (even if `vendor/` is already committed), which always fails and blocks the deploy.
+- Fix in place: `composer.json`/`composer.lock` are renamed to `composer.json.dist`/`composer.lock.dist` on `staging`/`live_branch` so Hostinger never detects them. `vendor/` (built with `composer install --no-dev --optimize-autoloader`) is committed directly instead.
+- To run Composer locally: `cp composer.json.dist composer.json && cp composer.lock.dist composer.lock`, run composer commands, regenerate `vendor/` with `--no-dev --optimize-autoloader`, then re-copy the lock file back to `.dist` and rename `composer.json` back to `.dist` before committing — never commit a real `composer.json` to a Hostinger-deployed branch.

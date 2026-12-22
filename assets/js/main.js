@@ -494,6 +494,22 @@ jQuery(document).ready(function ($) {
         }
     }
 
+
+    function normalizeVimeoPlayback(src) {
+        if (typeof src !== "string") return src;
+        try {
+            const url = new URL(src);
+            if (url.protocol !== "https:" ||
+                url.hostname !== "player.vimeo.com" ||
+                !url.pathname.startsWith("/video/")) return src;
+            url.searchParams.set("autoplay", "0");
+            url.searchParams.set("muted", "0");
+            return url.toString();
+        } catch (error) {
+            return src;
+        }
+    }
+
     const vimeo = document.querySelectorAll(".vimeo_video");
 
     if (vimeo.length) {
@@ -505,9 +521,7 @@ jQuery(document).ready(function ($) {
                 iframe.setAttribute("allowfullscreen", "");
                 iframe.setAttribute(
                     "src",
-                    "https://player.vimeo.com/video/" +
-                        this.dataset.embed +
-                        "?autoplay=1"
+                    normalizeVimeoPlayback("https://player.vimeo.com/video/" + this.dataset.embed)
                 );
 
                 this.innerHTML = "";
@@ -754,7 +768,7 @@ jQuery(document).ready(function ($) {
 
 	    const $el       = $(this);
 	    let clickHash = $el.attr("href");
-        const videoSrc = $el.data("src");
+        const videoSrc = normalizeVimeoPlayback($el.data("src"));
         const videoTitle = $el.data("title");
         const postID = $el.data("postid");
         const files = $el.data("files");

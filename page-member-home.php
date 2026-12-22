@@ -60,6 +60,7 @@ body .bna-home :is(a,summary):focus-visible{outline:3px solid var(--bna-gold);ou
 @media(max-width:355px){body .bna-home .bna-grid{grid-template-columns:1fr}body .bna-home .bna-card{min-height:0}}
 @media(prefers-reduced-motion:reduce){body .bna-home .bna-card{transition:none}}
 </style>
+<div class="page_content full_width member">
 <section class="bna-home full_width" aria-labelledby="bna-title">
   <div class="bna-wrap">
     <section class="bna-hero" aria-labelledby="bna-title">
@@ -92,6 +93,7 @@ body .bna-home :is(a,summary):focus-visible{outline:3px solid var(--bna-gold);ou
     </details>
   </div>
 </section>
+</div>
 <?php else : ?>
 <section class="page_content full_width<?php if ( is_user_logged_in() ) { echo ' member'; } ?>">
     <header class="sub_header full_width"><div class="container"><h2>Welcome To Daric Bennett's Bass Nation!</h2></div></header>

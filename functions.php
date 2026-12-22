@@ -159,7 +159,7 @@ function bass_nation_scripts() {
 	/* if ((is_page('lessons') && is_user_logged_in()) || get_the_ID() == 7){
 		wp_enqueue_script('shuffle-js', 'https://cdn.jsdelivr.net/npm/shufflejs@6.1.1/dist/shuffle.min.js', array('jquery'), null, true);
 	} */
-	wp_enqueue_script( 'main_js', get_template_directory_uri() . '/js/built.min.js', array('jquery'), _S_VERSION, true );
+	wp_enqueue_script( 'main_js', get_template_directory_uri() . '/js/built.min.js', array('jquery'), _S_VERSION . '-vimeo1', true );
 	wp_enqueue_script( 'vimeo', get_template_directory_uri() . '/js/vendor/vimeothumb/jquery-vimeothumb.min.js', array('jquery'), '', true );
 	wp_enqueue_script( 'vimeo_player', 'https://player.vimeo.com/api/player.js', array('jquery'), '', true );
 	

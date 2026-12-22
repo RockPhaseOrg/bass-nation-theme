@@ -81,7 +81,15 @@ body .bna-home :is(a,summary):focus-visible{outline:3px solid var(--bna-gold);ou
     <div class="bna-lower">
       <nav class="bna-panel" aria-labelledby="bna-learn-title">
         <h2 id="bna-learn-title">More ways to learn</h2>
-        <div class="bna-links"><a href="<?php echo esc_url( home_url( '/live-streams/' ) ); ?>">Past live sessions</a><a href="<?php echo esc_url( home_url( '/forums/forum/darics-throwdown/' ) ); ?>">Daric’s Throwdown</a></div>
+        <div class="bna-links">
+          <?php
+          $bna_groove_page = get_page_by_path( 'groove-lab', OBJECT, 'page' );
+          if ( $bna_groove_page && 'publish' === get_post_status( $bna_groove_page ) && 'bna-groove-lab-template.php' === get_page_template_slug( $bna_groove_page ) ) :
+          ?>
+            <a href="<?php echo esc_url( get_permalink( $bna_groove_page ) ); ?>"><strong>Groove Lab</strong></a>
+          <?php endif; ?>
+          <a href="<?php echo esc_url( home_url( '/live-streams/' ) ); ?>">Past live sessions</a>
+        </div>
       </nav>
       <nav class="bna-panel" aria-labelledby="bna-account-title">
         <h2 id="bna-account-title">My account</h2>
